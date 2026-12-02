@@ -7,7 +7,7 @@ title = vietlott power
 package.name = vietlottpower
 
 # (str) Package domain (needed for android/ios packaging)
-package.domain = com.power.app2
+package.domain = power.com.app2
 
 # (str) Source code where the main.py lives
 source.dir = .

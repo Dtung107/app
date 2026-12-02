@@ -4,7 +4,7 @@ import time
 power = 6
 print('             THẦN TÀI VIETLOTT ĐẾN')
 print('            BẮT ĐẦU QUAY SỐ MAY MẮN')
-
+print('                   POWER   ')
 # Lấy ngẫu nhiên 6 số không trùng nhau từ 1 đến 45
 so_power = random.sample(range(1, 56), power)
 
