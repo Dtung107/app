@@ -10,7 +10,7 @@ so_mega = random.sample(range(1, 46), mega)
 
 # Quay từng số ngẫu nhiên (chưa sắp xếp để tạo hồi hộp)
 for so in so_mega:
-  time.sleep(2)
+  time.sleep(1)
   # :02d giúp định dạng số có 2 chữ số (ví dụ: 05 thay vì 5)
   print(f'                  🚥 {so:02d} 🚥 ')
 

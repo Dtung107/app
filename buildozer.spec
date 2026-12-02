@@ -1,13 +1,13 @@
 [app]
 
 # (str) Title of your application
-title = vietlott mega 645
+title = vietlott mega 
 
 # (str) Package name
-package.name = vietlottmega645
+package.name = vietlottmega
 
 # (str) Package domain (needed for android/ios packaging)
-package.domain = com.tu70632.app2
+package.domain = com.mega.app2
 
 # (str) Source code where the main.py lives
 source.dir = .
