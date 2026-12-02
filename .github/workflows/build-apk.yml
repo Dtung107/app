@@ -1,4 +1,4 @@
-npname: Build Android APK (Pydroid 3)
+name: Build Android APK (mega)
 
 on:
   push:
