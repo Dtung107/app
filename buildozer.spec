@@ -1,13 +1,13 @@
 [app]
 
 # (str) Title of your application
-title = PydroidApp
+title = vietlott mega 645
 
 # (str) Package name
-package.name = pydroid_app
+package.name = vietlottmega645
 
 # (str) Package domain (needed for android/ios packaging)
-package.domain = org.pydroid
+package.domain = com.tu70632.app2
 
 # (str) Source code where the main.py lives
 source.dir = .
