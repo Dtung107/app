@@ -1,36 +1,43 @@
 import random
-import time
-from collections import Counter
 
-lich_su = [
-    [10, 22, 31, 39, 43, 54], [6, 20, 34, 41, 49, 52],
-    [5, 19, 20, 26, 44, 53], [1, 2, 21, 38, 39, 51],
-    [17, 25, 33, 34, 35, 36], [5, 28, 36, 42, 45, 47],
-    [6, 20, 36, 41, 49, 52], [3, 13, 21, 23, 38, 43],
-    [7, 29, 44, 45, 50, 54], [36, 40, 43, 46, 50, 55],
-    [14, 18, 24, 28, 34, 55], [4, 27, 37, 39, 42, 49]
+class DuDoanSo:
+    def __init__(self, lich_su):
+        self.lich_su = lich_su
+
+    def tao_day_so_ngau_nhien(self):
+        """
+        Chọn ngẫu nhiên 6 số từ tập hợp các số đã từng xuất hiện 
+        trong lịch sử chơi.
+        """
+        # 1. Gom tất cả các số từ lịch sử thành một danh sách phẳng
+        tat_ca_so = [so for vong in self.lich_su for so in vong]
+        
+        # 2. Lọc các số duy nhất (sử dụng set để tránh trùng lặp)
+        pool_so_da_choi = list(set(tat_ca_so))
+        
+        # 3. Chọn ngẫu nhiên 6 số từ tập hợp này
+        # Nếu lịch sử có ít hơn 6 số, random.sample sẽ báo lỗi, 
+        # nên ta dùng min() để đảm bảo an toàn
+        so_luong = min(6, len(pool_so_da_choi))
+        ket_qua = random.sample(pool_so_da_choi, so_luong)
+        
+        return sorted(ket_qua)
+
+# Dữ liệu lịch sử
+lich_su_choi = [
+    [7, 14, 20, 30, 34, 40], [1, 10, 37, 38, 39, 45],
+    [1, 2, 14, 20, 23, 36], [3, 11, 14, 23, 25, 43],
+    [1, 7, 15, 19, 31, 33], [6, 22, 24, 26, 40, 44],
+    [6, 18, 20, 27, 29, 32], [2, 10, 12, 28, 30, 32],
+    [1, 13, 14, 18, 23, 39], [1, 13, 16, 23, 24, 38],
+    [5, 23, 27, 35, 38, 45]
 ]
 
-def lay_du_doan(data):
-    tat_ca_so = [so for vong in data for so in vong]
-    dem = Counter(tat_ca_so)
-    top_so = [item[0] for item in dem.most_common(0)]
-    print (' BẮT ĐẦU DỰ ĐOÁN SỐ POWER ')
-    while len(top_so) < 6:
-        so_power = random.randint(1, 55)
-        if so_power not in top_so:
-            time.sleep(1.5)
-            print(f' 👽 DỰ ĐOÁN SỐ POWER 👉 {so_power} ')
-            top_so.append(so_power)
-            
-    return sorted(top_so)
+# Khởi tạo và chạy
+he_thong = DuDoanSo(lich_su_choi)
+du_doan = he_thong.tao_day_so_ngau_nhien()
 
-ket_qua_du_doan = lay_du_doan(lich_su)
-
-print("=== HỆ THỐNG DỰ ĐOÁN GIẢI POWER ===")
-print("Dãy số dự đoán cho lượt tiếp theo là:")
-print('                  🆙🆗        ')
-print(f" ✨✨✨ {ket_qua_du_doan} ✨✨✨")
-print('         ______________________  ')
-print('  👽👽👽 1 - 4 - 2 - 8 - 5 - 7 👽👽👽   ')
-print("==================================")
+print("=== 🖥️ HỆ THỐNG CHỌN SỐ (MEGA 2.0) 🖥️ ===")
+print("_____________✨✨✨✨✨✨____________")
+print(f"Bộ số ngẫu nhiên từ lịch sử: {du_doan}")
+print("=======================================")
