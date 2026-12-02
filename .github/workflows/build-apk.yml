@@ -1,4 +1,4 @@
-name: Build Android APK (Pydroid 3)
+npname: Build Android APK (Pydroid 3)
 
 on:
   push:
@@ -86,6 +86,6 @@ jobs:
       - name: 9. Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PydroidApp-debug-apk
+          name: mega app-debug-apk
           path: bin/*.apk
           retention-days: 14
