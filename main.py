@@ -40,7 +40,7 @@ _DEFAULT_FONT_SIZE = 15
 Window.clearcolor = get_color_from_hex('#070b14')
 Window.softinput_mode = 'below_target'
 
-_FALLBACK_B64 = "aW1wb3J0IHJhbmRvbQppbXBvcnQgdGltZQoKbWVnYSA9IDYKcHJpbnQoJyAgICAgICAgICAgICBUSOG6pk4gVMOASSBWSUVUTE9UVCDEkOG6vk4nKQpwcmludCgnICAgICAgICAgICAgQuG6rlQgxJDhuqZVIFFVQVkgU+G7kCBNQVkgTeG6rk4nKQpwcmludCgnICAgICAgICAgICAgICAgICAgICBNRUdBICAnKQoKIyBM4bqleSBuZ+G6q3Ugbmhpw6puIDYgc+G7kSBraMO0bmcgdHLDuW5nIG5oYXUgdOG7qyAxIMSR4bq/biA0NQpzb19tZWdhID0gcmFuZG9tLnNhbXBsZShyYW5nZSgxLCA0NiksIG1lZ2EpCgojIFF1YXkgdOG7q25nIHPhu5Egbmfhuqt1IG5oacOqbiAoY2jGsGEgc+G6r3AgeOG6v3AgxJHhu4MgdOG6oW8gaOG7k2kgaOG7mXApCmZvciBzbyBpbiBzb19tZWdhOgogIHRpbWUuc2xlZXAoMSkKICAjIDowMmQgZ2nDunAgxJHhu4tuaCBk4bqhbmcgc+G7kSBjw7MgMiBjaOG7ryBz4buRICh2w60gZOG7pTogMDUgdGhheSB2w6wgNSkKICBwcmludChmJyAgICAgICAgICAgICAgICAgIPCfmqUge3NvOjAyZH0g8J+apSAnKQoKIyBT4bqvcCB44bq/cCBi4buZIHPhu5EgdOG7qyBuaOG7jyDEkeG6v24gbOG7m24gdsOgIGluIGvhur90IHF14bqjIGNo4buRdApzb19tZWdhLnNvcnQoKQpkYXlfc29fY2hvdCA9ICcgLSAnLmpvaW4oZid7c286MDJkfScgZm9yIHNvIGluIHNvX21lZ2EpCgp0aW1lLnNsZWVwKDEpCnByaW50KCcgICAgICAgICAgfn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+ficpCnByaW50KGYnICAgICAgICAgICAgQuG7mCBT4buQIE1FR0EgTUFZIE3huq5OOiAnKQpwcmludChmJyAgICAg8J+apSB7ZGF5X3NvX2Nob3R9IPCfmqUgICAnKQpwcmludCgnICAgICAgfn5+fn5+fn5+fn5+fn5+fn5+fn4gJykK"
+_FALLBACK_B64 = "aW1wb3J0IHJhbmRvbQppbXBvcnQgdGltZQoKbWVnYSA9IDYKcHJpbnQoJyAgICAgICAgICAgVEjhuqZOIFTDgEkgVklFVExPVFQgxJDhur5OJykKcHJpbnQoJyAgICAgICAgICBC4bquVCDEkOG6plUgUVVBWSBT4buQIE1BWSBN4bquTicpCnByaW50KCcgICAgICAgICAgICAgICAgICBNRUdBICAnKQoKIyBM4bqleSBuZ+G6q3Ugbmhpw6puIDYgc+G7kSBraMO0bmcgdHLDuW5nIG5oYXUgdOG7qyAxIMSR4bq/biA0NQpzb19tZWdhID0gcmFuZG9tLnNhbXBsZShyYW5nZSgxLCA0NiksIG1lZ2EpCgojIFF1YXkgdOG7q25nIHPhu5Egbmfhuqt1IG5oacOqbiAoY2jGsGEgc+G6r3AgeOG6v3AgxJHhu4MgdOG6oW8gaOG7k2kgaOG7mXApCmZvciBzbyBpbiBzb19tZWdhOgogIHRpbWUuc2xlZXAoMSkKICAjIDowMmQgZ2nDunAgxJHhu4tuaCBk4bqhbmcgc+G7kSBjw7MgMiBjaOG7ryBz4buRICh2w60gZOG7pTogMDUgdGhheSB2w6wgNSkKICBwcmludChmJyAgICAgICAgICAgICAgICDwn5qlIHtzbzowMmR9IPCfmqUgJykKCiMgU+G6r3AgeOG6v3AgYuG7mSBz4buRIHThu6sgbmjhu48gxJHhur9uIGzhu5tuIHbDoCBpbiBr4bq/dCBxdeG6oyBjaOG7kXQKc29fbWVnYS5zb3J0KCkKZGF5X3NvX2Nob3QgPSAnIC0gJy5qb2luKGYne3NvOjAyZH0nIGZvciBzbyBpbiBzb19tZWdhKQoKdGltZS5zbGVlcCgxKQpwcmludCgnICAgICAgICAgIH5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn4nKQpwcmludChmJyAgICAgICAgICBC4buYIFPhu5AgTUVHQSBNQVkgTeG6rk46ICcpCnByaW50KGYnICAg8J+apSB7ZGF5X3NvX2Nob3R9IPCfmqUgICAnKQpwcmludCgnICAgICAgfn5+fn5+fn5+fn5+fn5+fn5+fn4gJykK"
 _CANCEL_SENTINEL = object()
 _ANSI_RE = re.compile(r'\x1b\[[0-9;?]*[A-Za-z]')
 
@@ -363,7 +363,7 @@ class AndroidTerminalApp(App):
 
     def _setup_android_native_ui(self):
         try:
-            from jnius import autoclass, PythonJavaClass, java_method
+            from jnius import autoclass, PythonJavaClass, java_method, cast
             from android.runnable import run_on_ui_thread
 
             app_ref = self
@@ -417,6 +417,7 @@ class AndroidTerminalApp(App):
                         return
 
                     ColorC = autoclass('android.graphics.Color')
+                    JavaString = autoclass('java.lang.String')
                     Typeface = autoclass('android.graphics.Typeface')
                     Gravity = autoclass('android.view.Gravity')
                     GradientDrawable = autoclass('android.graphics.drawable.GradientDrawable')
@@ -430,6 +431,10 @@ class AndroidTerminalApp(App):
                     ButtonC = autoclass('android.widget.Button')
                     ViewC = autoclass('android.view.View')
                     TruncateAt = autoclass('android.text.TextUtils$TruncateAt')
+
+                    def jstr(val):
+                        text = "" if val is None else (val if isinstance(val, str) else str(val))
+                        return cast('java.lang.CharSequence', JavaString(text))
 
                     dm = activity.getResources().getDisplayMetrics()
                     density = float(dm.density or 1.0)
@@ -446,7 +451,7 @@ class AndroidTerminalApp(App):
                         return gd
 
                     def style_btn(btn, label, fill_hex, text_hex, stroke_hex=None, pad_x=10, pad_y=6, text_sp=11.5):
-                        btn.setText(label)
+                        btn.setText(jstr(label))
                         btn.setAllCaps(False)
                         btn.setSingleLine(True)
                         btn.setTextSize(2, float(text_sp))
@@ -486,7 +491,7 @@ class AndroidTerminalApp(App):
                     title_col_lp.setMargins(0, 0, dp_px(8), 0)
 
                     title_tv = TextView(activity)
-                    title_tv.setText("PydroidApp")
+                    title_tv.setText(jstr("PydroidApp"))
                     title_tv.setTextSize(2, 15.5)
                     title_tv.setTypeface(Typeface.DEFAULT_BOLD)
                     title_tv.setTextColor(ColorC.parseColor('#38bdf8'))
@@ -495,7 +500,7 @@ class AndroidTerminalApp(App):
                     title_col.addView(title_tv)
 
                     status_tv = TextView(activity)
-                    status_tv.setText(app_ref._status_text)
+                    status_tv.setText(jstr(app_ref._status_text))
                     status_tv.setTextSize(2, 11.5)
                     status_tv.setTextColor(ColorC.parseColor(app_ref._status_color))
                     status_tv.setSingleLine(True)
@@ -536,7 +541,7 @@ class AndroidTerminalApp(App):
                     sub_ll.addView(btn_down, LinearLP(-2, -2))
 
                     font_tv = TextView(activity)
-                    font_tv.setText(f"{app_ref.term_font_size}px")
+                    font_tv.setText(jstr(f"{app_ref.term_font_size}px"))
                     font_tv.setTextSize(2, 11.5)
                     font_tv.setTypeface(Typeface.MONOSPACE)
                     font_tv.setTextColor(ColorC.parseColor('#7dd3fc'))
@@ -583,7 +588,7 @@ class AndroidTerminalApp(App):
                     term_tv.setPadding(dp_px(14), dp_px(14), dp_px(14), dp_px(14))
                     term_tv.setTextIsSelectable(True)
                     with app_ref._buffer_lock:
-                        term_tv.setText(app_ref.output_buffer)
+                        term_tv.setText(jstr(app_ref.output_buffer))
 
                     scroll_v.addView(term_tv, FrameLP(-1, -2))
                     term_box.addView(scroll_v, LinearLP(-1, -1))
@@ -597,16 +602,17 @@ class AndroidTerminalApp(App):
                     input_lp.setMargins(0, dp_px(8), 0, 0)
 
                     prompt_tv = TextView(activity)
-                    prompt_tv.setText(">>>")
+                    prompt_tv.setText(jstr(">>>"))
                     prompt_tv.setTextSize(2, 15.0)
-                    prompt_tv.setTypeface(Typeface.MONOSPACE, 1)
+                    prompt_tv.setTypeface(Typeface.create(Typeface.MONOSPACE, 1))
                     prompt_tv.setTextColor(ColorC.parseColor(_TERM_PROMPT_HEX))
                     prompt_lp = LinearLP(-2, -2)
                     prompt_lp.setMargins(0, 0, dp_px(8), 0)
                     input_ll.addView(prompt_tv, prompt_lp)
 
                     edit_txt = EditText(activity)
-                    edit_txt.setHint("Nhập lệnh hoặc tham số vào đây..")
+                    edit_txt.setHint(jstr("Nhập lệnh hoặc tham số vào đây.."))
+                    edit_txt.setInputType(1)
                     edit_txt.setSingleLine(True)
                     edit_txt.setImeOptions(4)
                     edit_txt.setTextSize(2, 13.5)
@@ -641,24 +647,31 @@ class AndroidTerminalApp(App):
                     app_ref._android_tv = term_tv
                     app_ref._android_input = edit_txt
                     app_ref._android_Color = ColorC
+                    app_ref._android_jstr = jstr
                     app_ref._android_scroll_runnable = _UiRunnable(
                         lambda: scroll_v.scrollTo(0, max(0, term_tv.getHeight() - scroll_v.getHeight()))
                     )
                     app_ref._android_listeners.append(app_ref._android_scroll_runnable)
                     app_ref._native_ui_ready = True
                 except Exception as inner_err:
-                    print("Native Android UI fallback to Kivy:", inner_err)
+                    try:
+                        sys.__stderr__.write(f"Native Android UI fallback to Kivy: {inner_err}\n")
+                    except Exception:
+                        pass
 
             _build_native()
         except Exception as outer_err:
-            print("Pyjnius unavailable, using Kivy UI:", outer_err)
+            try:
+                sys.__stderr__.write(f"Pyjnius unavailable, using Kivy UI: {outer_err}\n")
+            except Exception:
+                pass
 
     def _submit_android_input(self):
         if not self._native_ui_ready:
             return
         try:
             val = str(self._android_input.getText().toString())
-            self._android_input.setText("")
+            self._android_input.setText(self._android_jstr(""))
             self.append_text(val + "\n", self.run_id)
             self.input_queue.put(val)
         except Exception:
@@ -682,7 +695,7 @@ class AndroidTerminalApp(App):
                 @run_on_ui_thread
                 def _upd():
                     try:
-                        self._android_status_tv.setText(text)
+                        self._android_status_tv.setText(self._android_jstr(text))
                         self._android_status_tv.setTextColor(self._android_Color.parseColor(color_hex))
                     except Exception:
                         pass
@@ -722,7 +735,7 @@ class AndroidTerminalApp(App):
                 @run_on_ui_thread
                 def _apply_tv():
                     try:
-                        self._android_tv.setText(text_snapshot)
+                        self._android_tv.setText(self._android_jstr(text_snapshot))
                         self._android_scroll.post(self._android_scroll_runnable)
                     except Exception:
                         pass
@@ -768,7 +781,7 @@ class AndroidTerminalApp(App):
                 def _upd_android_font():
                     try:
                         self._android_tv.setTextSize(2, float(next_size))
-                        self._android_font_tv.setText(f"{next_size}px")
+                        self._android_font_tv.setText(self._android_jstr(f"{next_size}px"))
                     except Exception:
                         pass
 
@@ -787,8 +800,8 @@ class AndroidTerminalApp(App):
                 @run_on_ui_thread
                 def _clear_native():
                     try:
-                        self._android_tv.setText("")
-                        self._android_input.setText("")
+                        self._android_tv.setText(self._android_jstr(""))
+                        self._android_input.setText(self._android_jstr(""))
                         self._android_scroll.scrollTo(0, 0)
                     except Exception:
                         pass
@@ -849,7 +862,7 @@ class AndroidTerminalApp(App):
                 @run_on_ui_thread
                 def _reset_native_tv():
                     try:
-                        self._android_tv.setText("")
+                        self._android_tv.setText(self._android_jstr(""))
                         self._android_scroll.scrollTo(0, 0)
                     except Exception:
                         pass
