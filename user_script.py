@@ -2,9 +2,9 @@ import random
 import time
 
 mega = 6
-print('             THẦN TÀI VIETLOTT ĐẾN')
-print('            BẮT ĐẦU QUAY SỐ MAY MẮN')
-print('                    ✨MEGA✨ ')
+print('           THẦN TÀI VIETLOTT ĐẾN')
+print('          BẮT ĐẦU QUAY SỐ MAY MẮN')
+print('                 ✨Mega✨  ')
 
 # Lấy ngẫu nhiên 6 số không trùng nhau từ 1 đến 45
 so_mega = random.sample(range(1, 46), mega)
@@ -20,7 +20,7 @@ so_mega.sort()
 day_so_chot = ' - '.join(f'{so:02d}' for so in so_mega)
 
 time.sleep(1)
-print('          ~~~~~~~~~~~~~~~~~~~~~~~~~')
-print(f'              BỘ SỐ MEGA MAY MẮN: ')
-print(f'     ✨ {day_so_chot} ✨   ')
-print('      ~~~~~~~~~~~~~~~~~~~~ ')
+print('         ~~~~~~~~~~~~~~~~~~~~~~~~~')
+print(f'            BỘ SỐ MEGA MAY MẮN: ')
+print(f'    ✨ {day_so_chot} ✨   ')
+print('      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ')
