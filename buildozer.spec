@@ -1,13 +1,13 @@
 [app]
 
 # (str) Title of your application
-title = MegaApp
+title = PydroidApp
 
 # (str) Package name
-package.name = mega_app
+package.name = pydroid_app
 
 # (str) Package domain (needed for android/ios packaging)
-package.domain = com.mega.app1
+package.domain = org.pydroid
 
 # (str) Source code where the main.py lives
 source.dir = .
