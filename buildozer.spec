@@ -1,13 +1,13 @@
 [app]
 
 # (str) Title of your application
-title = Mega app
+title = MegaApp
 
 # (str) Package name
 package.name = mega_app
 
 # (str) Package domain (needed for android/ios packaging)
-package.domain = com.mega.app2
+package.domain = com.mega.app1
 
 # (str) Source code where the main.py lives
 source.dir = .

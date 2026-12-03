@@ -35,7 +35,8 @@ jobs:
             cmake libffi-dev libssl-dev libsqlite3-dev libbz2-dev liblzma-dev \
             libreadline-dev uuid-dev lld \
             libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
-            libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev
+            libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev \
+            fonts-dejavu-core
 
       - name: 5. Cache Buildozer & Android SDK/NDK
         uses: actions/cache@v4
@@ -64,6 +65,11 @@ jobs:
             echo "❌ LỖI CÚ PHÁP PYTHON: Tệp user_script.py hoặc main.py có lỗi cú pháp (SyntaxError)."
             echo "👉 Vui lòng sửa lỗi cú pháp được báo ở trên rồi tải lại mã nguồn lên GitHub."
             exit 1
+          fi
+          # Bundle Vietnamese-compatible monospace fallback font for Kivy layer
+          mkdir -p fonts
+          if [ -f /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf ]; then
+            cp /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf fonts/TerminalMono.ttf
           fi
           # Clear pre-installed runner Android SDK/NDK paths (e.g. NDK 27/30) so p4a uses NDK r25b cleanly
           unset ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_NDK_LATEST_HOME ANDROID_HOME ANDROID_SDK_ROOT NDK_ROOT
